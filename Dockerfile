@@ -81,6 +81,9 @@ RUN ln -sf /usr/local/bin/start-mate.sh /opt/conda/lib/python3.13/site-packages/
 # Add some shortcuts to the desktop and make a copy of HOME in case it's shadowed by a mount
 ENV HOME_TEMPLATE_DIR=/opt/install/home.template
 ENV XDG_CURRENT_DESKTOP=MATE
+# The home is the container's own and the VNC desktop shares it, so Selkies'
+# MATE keeps its settings in the user's configuration as the VNC one does
+ENV SELKIES_QUARANTINE_XDG=off
 
 RUN mkdir "$HOME/Desktop" && \
     ln -s \
